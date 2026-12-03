@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>소개 · 202378008 채수혁</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <script>
+    // 눈송이 30개를 무작위 위치·속도로 뿌리기 (꾸미기용)
+    const snow = document.querySelector(".snow");
+    for (let i = 0; i < 30; i++) {
+      const s = document.createElement("i");
+      s.textContent = Math.random() < .5 ? "❄" : "•";
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.fontSize = (8 + Math.random() * 14) + "px";
+      s.style.animationDuration = (8 + Math.random() * 10) + "s";
+      s.style.animationDelay = (-Math.random() * 18) + "s";
+      s.style.setProperty("--drift", (Math.random() * 80 - 40) + "px");
+      snow.appendChild(s);
+    }
+  </script>
+  <header class="hero">
+    <a class="back" href="lab2.html">← 실습 2로</a>
+    <small>ABOUT</small>
+    <h1>소개</h1>
+    <p>실습 2에서 고친 about.html 링크로 들어온 페이지예요.</p>
+  </header>
+  <main>
+    <section class="card">
+      <h2>채수혁</h2>
+      <p>Unity를 통해 공포게임을 만들고 있는 소프트웨어학과 채수혁입니다. 웹프로그래밍이라는 수업을 통해 웹페이지를 꾸미고 나만의 페이지를 만들고 싶습니다.</p>
+      <p><span class="tag">🎮 Unity 게임 개발</span><span class="tag">🚴 사이클링</span><span class="tag">🕹️ 게임</span></p>
+    </section>
+  </main>
+  <footer>&copy; 202378008 채수혁 · 소프트웨어학과</footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>채수혁의 한 학기 · 웹프로그래밍 2026</title>
+  <meta name="description" content="소프트웨어학과 채수혁이 한 학기 동안 웹프로그래밍 수업에서 만든 HTML·CSS·JavaScript 결과물 모음입니다.">
+  <link rel="canonical" href="https://suhyeokchae.github.io/hs-web-week14/">
+
+  <!-- Open Graph: 링크를 공유할 때 보이는 미리보기 카드 -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="채수혁의 한 학기 · 웹프로그래밍 2026">
+  <meta property="og:description" content="한 학기 동안 만든 HTML·CSS·JavaScript 결과물 모음">
+  <meta property="og:image" content="https://suhyeokchae.github.io/hs-web-week14/og-image.png">
+  <meta property="og:url" content="https://suhyeokchae.github.io/hs-web-week14/">
+  <meta property="og:site_name" content="채수혁 웹프로그래밍 포트폴리오">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .item { display: flex; align-items: center; gap: 16px; text-decoration: none; color: inherit; transition: transform .2s; }
+    .item:hover, .item:focus { transform: translateY(-4px); }
+    .ic { width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(135deg, var(--deep), var(--ice)); display: flex; align-items: center; justify-content: center; font-size: 26px; flex: none; }
+    .tx { flex: 1; display: flex; flex-direction: column; }
+    .tx small { color: var(--deep); font-weight: bold; font-size: 12px; }
+    .tx b { font-size: 18px; }
+    .tx em { font-style: normal; font-size: 13.5px; color: #44556e; }
+    .go { font-size: 22px; color: var(--deep); }
+  </style>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <script>
+    // 눈송이 30개를 무작위 위치·속도로 뿌리기 (꾸미기용)
+    const snow = document.querySelector(".snow");
+    for (let i = 0; i < 30; i++) {
+      const s = document.createElement("i");
+      s.textContent = Math.random() < .5 ? "❄" : "•";
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.fontSize = (8 + Math.random() * 14) + "px";
+      s.style.animationDuration = (8 + Math.random() * 10) + "s";
+      s.style.animationDelay = (-Math.random() * 18) + "s";
+      s.style.setProperty("--drift", (Math.random() * 80 - 40) + "px");
+      snow.appendChild(s);
+    }
+  </script>
+  <header class="hero">
+    <small>WEEK 14 · 종합 정리</small>
+    <h1>❄ 14주차 실습 — 한 학기 마무리</h1>
+    <p>202378008 채수혁 · 소프트웨어학과</p>
+  </header>
+  <main>
+    <a class="card item" href="lab1.html"><span class="ic">🏷️</span><span class="tx"><small>실습 1 · 기본</small><b>배포용 head 완성하기</b><em>charset · viewport · canonical · OG 메타 6종</em></span><span class="go">→</span></a>
+    <a class="card item" href="lab2.html"><span class="ic">🛠️</span><span class="tx"><small>실습 2 · 응용</small><b>배포 후 안 뜨는 경로 고치기</b><em>루트(/) 경로와 파일명 대소문자</em></span><span class="go">→</span></a>
+    <a class="card item" href="lab3.html"><span class="ic">🎓</span><span class="tx"><small>실습 3 · 심화</small><b>한 학기 결과물 소개</b><em>주차별 과제 · JavaScript 과제 ①·② · 사용 기술</em></span><span class="go">→</span></a>
+  </main>
+  <footer>&copy; 202378008 채수혁 · 소프트웨어학과</footer>
+</body>
+</html>

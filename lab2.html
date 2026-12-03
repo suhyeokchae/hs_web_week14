@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+  <!--
+  실습 2 · 응용
+  문제: 배포 후 CSS와 이미지가 안 뜨는 아래 코드를 고치세요. 문제는 경로가 루트(/)로 시작하는 것과 파일명 대소문자입니다. 실제 파일명은 style.css와 logo.png입니다.
+
+  원래 코드 (배포 후 안 뜸)
+    <link rel="stylesheet" href="/Style.css">
+    <img src="/images/Logo.PNG" alt="로고">
+    <a href="/about.html">소개</a>
+
+  고친 점
+  1. /로 시작하면 GitHub Pages의 리포 하위 주소가 아니라 사이트 루트(suhyeokchae.github.io/)를 찾아서 파일을 못 찾음 → 상대 경로로 변경
+  2. GitHub Pages는 대소문자를 구분함 → Style.css는 style.css로, Logo.PNG는 logo.png로 실제 파일명과 똑같이 맞춤 (images 폴더는 그대로)
+  -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>14주차 실습 2 · 202378008 채수혁</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <script>
+    // 눈송이 30개를 무작위 위치·속도로 뿌리기 (꾸미기용)
+    const snow = document.querySelector(".snow");
+    for (let i = 0; i < 30; i++) {
+      const s = document.createElement("i");
+      s.textContent = Math.random() < .5 ? "❄" : "•";
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.fontSize = (8 + Math.random() * 14) + "px";
+      s.style.animationDuration = (8 + Math.random() * 10) + "s";
+      s.style.animationDelay = (-Math.random() * 18) + "s";
+      s.style.setProperty("--drift", (Math.random() * 80 - 40) + "px");
+      snow.appendChild(s);
+    }
+  </script>
+  <header class="hero">
+    <a class="back" href="index.html">← 목록으로</a>
+    <small>실습 2 · 응용</small>
+    <h1>배포 후 안 뜨는 경로 고치기</h1>
+    <p>루트(/) 경로와 파일명 대소문자를 고쳤더니 CSS와 로고가 제대로 뜹니다.</p>
+  </header>
+  <main>
+    <section class="card" style="text-align:center">
+      <h2 style="justify-content:center">고친 결과</h2>
+      <img src="images/logo.png" alt="로고" width="120" height="120" style="margin:4px auto 10px">
+      <p>이 페이지의 겨울 디자인이 보인다면 <code>style.css</code>도, 위의 눈꽃 로고(<code>images/logo.png</code>)도 제대로 불러온 거예요.</p>
+      <p><a href="about.html">소개</a> 링크를 누르면 소개 페이지로 넘어가요.</p>
+    </section>
+    <section class="card">
+      <h2>무엇을 고쳤나요</h2>
+<pre><span class="cm">&lt;!-- 고치기 전 --&gt;</span>
+<span class="bad">&lt;link rel="stylesheet" href="/Style.css"&gt;</span>
+<span class="bad">&lt;img src="/images/Logo.PNG" alt="로고"&gt;</span>
+<span class="bad">&lt;a href="/about.html"&gt;소개&lt;/a&gt;</span>
+
+<span class="cm">&lt;!-- 고친 후 --&gt;</span>
+<span class="ok">&lt;link rel="stylesheet" href="style.css"&gt;</span>
+<span class="ok">&lt;img src="images/logo.png" alt="로고"&gt;</span>
+<span class="ok">&lt;a href="about.html"&gt;소개&lt;/a&gt;</span></pre>
+      <p style="margin:14px 0 0"><span class="tag">원인 1</span> <code>/</code>로 시작하면 리포 주소가 아닌 사이트 루트를 찾아요.<br>
+      <span class="tag">원인 2</span> GitHub Pages는 대소문자를 구분해서 <code>Style.css</code>와 <code>style.css</code>를 다른 파일로 봐요.</p>
+    </section>
+  </main>
+  <footer>&copy; 202378008 채수혁 · 소프트웨어학과</footer>
+</body>
+</html>

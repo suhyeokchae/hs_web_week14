@@ -1,0 +1,49 @@
+/* 14주차 공통 겨울 테마 — lab2에서 경로를 고쳐야 불러와지는 바로 그 파일 */
+:root {
+  --night: #0f2547;
+  --deep: #1d3f6e;
+  --ice: #7fb3d9;
+  --frost: #dbeefa;
+  --snow: #ffffff;
+  --text: #13294b;
+  --radius: 20px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; line-height: 1.65; color: var(--text);
+  background: linear-gradient(180deg, var(--night) 0%, var(--deep) 45%, #5f95c4 80%, #cfe6f6 100%) fixed;
+  overflow-x: hidden;
+}
+/* 내리는 눈 */
+.snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.snow i { position: absolute; top: -12px; color: #fff; font-style: normal; animation: fall linear infinite; opacity: .85; }
+@keyframes fall { to { transform: translate(var(--drift, 30px), 110vh) rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+
+/* 상단 */
+.hero { position: relative; z-index: 1; color: var(--snow); padding: 44px 28px 34px; text-align: center; }
+.hero small { display: inline-block; font-size: 12px; font-weight: bold; letter-spacing: .15em; color: var(--night);
+              background: var(--frost); padding: 4px 12px; border-radius: 999px; }
+.hero h1 { margin: 12px 0 8px; font-size: 32px; text-shadow: 0 2px 14px rgba(0,0,0,.25); }
+.hero p { margin: 0 auto; max-width: 720px; color: var(--frost); font-size: 15px; }
+.back { position: absolute; left: 20px; top: 18px; color: var(--frost); text-decoration: none; font-size: 13px; font-weight: bold;
+        background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); padding: 5px 12px; border-radius: 999px; }
+.back:hover, .back:focus { background: rgba(255,255,255,.25); }
+
+/* 서리 낀 유리 카드 */
+main { position: relative; z-index: 1; flex: 1; width: 100%; max-width: 920px; margin: 0 auto; padding: 0 20px 40px; display: grid; gap: 18px; align-content: start; }
+.card { background: rgba(255,255,255,.86); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.7);
+        border-radius: var(--radius); padding: 26px 28px; box-shadow: 0 18px 40px rgba(8,22,48,.25); animation: up .6s ease both; }
+.card:nth-child(2) { animation-delay: .08s; } .card:nth-child(3) { animation-delay: .16s; } .card:nth-child(4) { animation-delay: .24s; }
+@keyframes up { from { opacity: 0; transform: translateY(16px); } }
+.card h2 { margin: 0 0 12px; font-size: 20px; color: var(--deep); display: flex; align-items: center; gap: 8px; }
+.card h2::before { content: "❄"; color: var(--ice); }
+code, pre { font-family: Consolas, "D2Coding", monospace; }
+pre { background: var(--night); color: #dbeefa; border-radius: 14px; padding: 16px 18px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; margin: 0; }
+pre .ok { color: #9be3b4; } pre .bad { color: #ff9a9a; text-decoration: line-through; } pre .cm { color: #7f9cc0; }
+.tag { display: inline-block; font-size: 12px; font-weight: bold; padding: 3px 10px; border-radius: 999px; background: var(--frost); color: var(--deep); margin: 2px 4px 2px 0; }
+a { color: var(--deep); }
+footer { position: relative; z-index: 1; text-align: center; padding: 18px; font-size: 13px; color: var(--night);
+         background: rgba(255,255,255,.75); border-top: 1px solid rgba(255,255,255,.9); }
+@media (max-width: 600px) { .hero h1 { font-size: 26px; } .card { padding: 22px 18px; } .back { position: static; display: inline-block; margin-bottom: 12px; } }
